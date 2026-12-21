@@ -77,3 +77,8 @@
       font-size: 2.25rem;
     }
   }
+
+  .cell.winner {
+    color: #1e1e2f;
+    background-color: #4ecca3;
+  }

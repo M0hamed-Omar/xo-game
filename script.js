@@ -32,7 +32,10 @@ function handleCellClick(event) {
     boardState[index] = currentPlayer;
     cell.textContent = currentPlayer;
   
-    if (findWinningCombination()) {
+    const winningCombination = findWinningCombination();
+
+    if (winningCombination) {
+      winningCombination.forEach((i) => cells[i].classList.add("winner"));
       statusText.textContent = `Player ${currentPlayer} wins!`;
       gameOver = true;
       return;
