@@ -22,23 +22,29 @@ function findWinningCombination() {
 }
 
 function handleCellClick(event) {
-  const cell = event.target;
-  const index = Number(cell.dataset.index);
-
-  if (gameOver || boardState[index] !== "") {
-    return;
+    const cell = event.target;
+    const index = Number(cell.dataset.index);
+  
+    if (gameOver || boardState[index] !== "") {
+      return;
+    }
+  
+    boardState[index] = currentPlayer;
+    cell.textContent = currentPlayer;
+  
+    if (findWinningCombination()) {
+      statusText.textContent = `Player ${currentPlayer} wins!`;
+      gameOver = true;
+      return;
+    }
+  
+    if (boardState.every((value) => value !== "")) {
+      statusText.textContent = "It's a draw!";
+      gameOver = true;
+      return;
+    }
+  
+    switchPlayer();
   }
-
-  boardState[index] = currentPlayer;
-  cell.textContent = currentPlayer;
-
-  if (findWinningCombination()) {
-    statusText.textContent = `Player ${currentPlayer} wins!`;
-    gameOver = true;
-    return;
-  }
-
-  switchPlayer();
-}
 
 cells.forEach((cell) => cell.addEventListener("click", handleCellClick));
