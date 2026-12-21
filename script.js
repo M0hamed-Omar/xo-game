@@ -10,6 +10,7 @@ const winningCombinations = [
 let currentPlayer = "X";
 let gameOver = false;
 const boardState = ["", "", "", "", "", "", "", "", ""];
+const scores = { X: 0, O: 0, draw: 0 };
 
 function switchPlayer() {
   currentPlayer = currentPlayer === "X" ? "O" : "X";
@@ -21,33 +22,43 @@ function findWinningCombination() {
   );
 }
 
-function handleCellClick(event) {
-    const cell = event.target;
-    const index = Number(cell.dataset.index);
-  
-    if (gameOver || boardState[index] !== "") {
-      return;
-    }
-  
-    boardState[index] = currentPlayer;
-    cell.textContent = currentPlayer;
-  
-    const winningCombination = findWinningCombination();
+function updateScoreboard() {
+  document.getElementById("score-x").textContent = scores.X;
+  document.getElementById("score-o").textContent = scores.O;
+  document.getElementById("score-draw").textContent = scores.draw;
+}
 
-    if (winningCombination) {
-      winningCombination.forEach((i) => cells[i].classList.add("winner"));
-      statusText.textContent = `Player ${currentPlayer} wins!`;
-      gameOver = true;
-      return;
-    }
-  
-    if (boardState.every((value) => value !== "")) {
-      statusText.textContent = "It's a draw!";
-      gameOver = true;
-      return;
-    }
-  
-    switchPlayer();
+function handleCellClick(event) {
+  const cell = event.target;
+  const index = Number(cell.dataset.index);
+
+  if (gameOver || boardState[index] !== "") {
+    return;
   }
+
+  boardState[index] = currentPlayer;
+  cell.textContent = currentPlayer;
+
+  const winningCombination = findWinningCombination();
+
+  if (winningCombination) {
+    winningCombination.forEach((i) => cells[i].classList.add("winner"));
+    statusText.textContent = `Player ${currentPlayer} wins!`;
+    gameOver = true;
+    scores[currentPlayer]++;
+    updateScoreboard();
+    return;
+  }
+
+  if (boardState.every((value) => value !== "")) {
+    statusText.textContent = "It's a draw!";
+    gameOver = true;
+    scores.draw++;
+    updateScoreboard();
+    return;
+  }
+
+  switchPlayer();
+}
 
 cells.forEach((cell) => cell.addEventListener("click", handleCellClick));
