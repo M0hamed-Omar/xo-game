@@ -1,6 +1,7 @@
 const cells = document.querySelectorAll(".cell");
 const statusText = document.getElementById("status");
 const restartButton = document.getElementById("restart-btn");
+const resetButton = document.getElementById("reset-btn");
 
 const winningCombinations = [
   [0, 1, 2], [3, 4, 5], [6, 7, 8], // rows
@@ -74,5 +75,13 @@ function restartGame() {
   });
 }
 
+function resetScores() {
+  scores.X = 0;
+  scores.O = 0;
+  scores.draw = 0;
+  updateScoreboard();
+}
+
 cells.forEach((cell) => cell.addEventListener("click", handleCellClick));
 restartButton.addEventListener("click", restartGame);
+resetButton.addEventListener("click", resetScores);
